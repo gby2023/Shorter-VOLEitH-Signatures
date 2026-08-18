@@ -1,0 +1,32 @@
+name: AArch64
+
+on:
+  push:
+    branches: [main, arm64-opt]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install AArch64 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes g++-aarch64-linux-gnu ninja-build qemu-user-static python3-pip
+          python3 -m pip install --break-system-packages 'meson>=1.7,<2'
+
+      - name: Configure
+        run: meson setup build_aarch64 --cross-file cross-files/aarch64-linux-gnu.txt --buildtype=release
+
+      - name: Build
+        run: meson compile -C build_aarch64
+
+      - name: Test under QEMU
+        run: meson test -C build_aarch64 --print-errorlogs
