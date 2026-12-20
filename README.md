@@ -1,9 +1,17 @@
 # Shorter-VOLEitH-Signatures
 
-This repository implements the schemes described in
-[ePrint 2026/1722](https://eprint.iacr.org/2026/1722), including VOLE-in-the-Head
-(VOLEitH) signatures based on the syndrome decoding (SD) problem and the
-permuted kernel problem (PKP), as well as an SD-based ring-signature prototype.
+> [!IMPORTANT]
+> This repository corresponds to an earlier version of [ePrint 2026/1722](https://eprint.iacr.org/2026/1722).
+>
+> The implementation accompanying the **PKC 2027** paper is available at
+> **[Shorter-VOLE-Based-Signatures](https://github.com/gby2023/Shorter-VOLE-Based-Signatures)**.
+>
+> For runtime comparisons with SDitH, please refer to the updated implementation,
+> where both schemes use the SDitH v3 codebase.
+
+This repository implements VOLE-in-the-Head (VOLEitH) signatures based on
+the syndrome decoding (SD) problem and the permuted kernel problem (PKP),
+as well as an SD-based ring-signature prototype.
 
 The code is derived from
 [faest-sign/faest-arch-opt](https://github.com/faest-sign/faest-arch-opt).
